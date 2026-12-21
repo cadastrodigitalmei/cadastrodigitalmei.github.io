@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pagamento - Parceiro do Microempreendedor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="description" content="ServiÃ§o privado de emissÃ£o do CCMEI com 30 dias de suporte por e-mail para o MEI.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f5f5f5; color: #111827; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: #005aa9; }
+.topo-header { background: #fff; border-bottom: 1px solid #e0e0e0; height: 52px; display: flex; align-items: center; padding: 0 16px; }
+.topo-header img { height: 30px; width: auto; }
+.menu-bar { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 9px 16px; font-size: 13px; color: #333; display: flex; align-items: center; gap: 7px; }
+.breadcrumb { background: #f8f8f8; border-bottom: 1px solid #e0e0e0; padding: 7px 16px; font-size: 12px; color: #555; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.breadcrumb a { color: #1351B4; }
+.checkout-wrap { max-width: 580px; margin: 0 auto; padding: 16px 12px 48px; }
+.checkout-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden; }
+.form-area { padding: 20px 16px; }
+.f-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; color: #111827; }
+.f-sub { font-size: 13px; color: #4b5563; margin-bottom: 20px; }
+.metodo { border: 2px solid #1351B4; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; background: #eff6ff; }
+.metodo-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #1351B4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.metodo-radio::after { content: ""; width: 8px; height: 8px; background: #1351B4; border-radius: 50%; }
+.metodo-info h4 { font-size: 14px; font-weight: 700; color: #111827; }
+.metodo-info p { font-size: 12px; color: #4b5563; margin-top: 2px; }
+.badge-green { margin-left: auto; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #16a34a; flex-shrink: 0; }
+.dados-pedido { border: 1.5px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 18px; width: 100%; }
+.dados-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+.dados-row:last-child { border-bottom: none; }
+.dados-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .5px; flex-shrink: 0; min-width: 60px; }
+.dados-valor { font-size: 13px; font-weight: 600; color: #111827; text-align: right; word-break: break-word; margin-left: 10px; }
+.dados-valor.big { color: #1351B4; font-size: 18px; font-weight: 800; }
+.btn-next { width: 100%; padding: 15px; background: #1351B4; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
+.btn-next:active { background: #0f3e8f; }
+.btn-next:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+.parabens { display: none; text-align: center; padding: 48px 20px; }
+.parabens h3 { font-size: 18px; font-weight: 800; color: #1351B4; margin-bottom: 8px; transition: opacity .3s; }
+.parabens p { font-size: 13px; color: #4b5563; transition: opacity .3s; }
+.spin { width: 40px; height: 40px; border: 3px solid #e2e8f0; border-top-color: #1351B4; border-radius: 50%; animation: spin .8s linear infinite; margin: 18px auto 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pix-area { display: none; padding: 0 16px 24px; }
+.pix-timer { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 9px; font-size: 12px; color: #92400e; font-weight: 600; margin-bottom: 14px; }
+.qr-box { text-align: center; margin-bottom: 14px; }
+.qr-box p { font-size: 11px; font-weight: 700; color: #4b5563; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+.qr-box img { width: 190px; height: 190px; border: 2px solid #e2e8f0; border-radius: 8px; padding: 8px; background: #fff; margin: 0 auto; }
+.aviso-pix { display: flex; gap: 8px; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #1e40af; text-align: left; margin-bottom: 14px; line-height: 1.6; }
+.code-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.code-label-row span { font-size: 11px; font-weight: 700; color: #4b5563; text-transform: uppercase; letter-spacing: .5px; }
+.btn-inline { background: none; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #1351B4; cursor: pointer; }
+.code-box { width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 11px; font-family: monospace; color: #4b5563; word-break: break-all; line-height: 1.5; margin-bottom: 12px; cursor: pointer; min-height: 54px; }
+.btn-copiar { width: 100%; padding: 14px; background: #16a34a; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+.btn-copiar.ok { background: #15803d; }
+.aguardando { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #64748b; }
+.spinner { width: 13px; height: 13px; border: 2px solid #e2e8f0; border-top-color: #1351B4; border-radius: 50%; animation: spin 1s linear infinite; }
+.pago { display: none; text-align: center; padding: 48px 20px; }
+.pago-icon { width: 64px; height: 64px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; color: #16a34a; font-size: 26px; font-weight: 800; }
+.support-section { padding: 0 12px 20px; max-width: 580px; margin: 0 auto; }
+.support-card { background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; padding: 14px 16px; text-align: center; }
+.support-card p { font-size: 13px; color: #374151; margin-bottom: 6px; }
+.support-card a { font-size: 14px; font-weight: 700; color: #005aa9; text-decoration: underline; word-break: break-all; }
+.footer-text { padding: 0 12px 24px; font-size: 11px; color: #6b7280; text-align: center; line-height: 1.6; max-width: 580px; margin: 0 auto; }
+body.pix-mode .topo-header, body.pix-mode .menu-bar, body.pix-mode .breadcrumb, body.pix-mode .support-section, body.pix-mode .footer-text { display: none; }
+body.pix-mode { background: #fff; }
+body.pix-mode .checkout-wrap { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px 12px; }
+body.pix-mode .checkout-card { width: 100%; max-width: 420px; box-shadow: none; }
+body.pix-mode .pix-area { padding: 8px 4px 16px; }
+</style>
+</head>
+<body>
+<div class="topo-header">
+  <img src="https://zzpbhgpbzkwqljzrrhwh.supabase.co/storage/v1/object/public/CLASSIC/logo.webp" alt="CadastroMEI">
+</div>
+<div class="menu-bar">
+EmissÃ£o do CCMEI + 30 dias de suporte
+</div>
+<div class="breadcrumb">
+<a href="index.html">InÃ­cio</a> <span>â€º</span> <strong>Pagamento</strong>
+</div>
+<div class="checkout-wrap">
+<div class="checkout-card">
+<div class="form-area" id="form-area">
+<div class="f-title">Dados da empresa (MEI)</div>
+<div class="f-sub">Confirme antes de fazer o pagamento</div>
+<div class="metodo">
+<div class="metodo-radio"></div>
+<div class="metodo-info"><h4>PIX</h4><p>AprovaÃ§Ã£o instantÃ¢nea</p></div>
+<div class="badge-green">DisponÃ­vel</div>
+</div>
+<div class="dados-pedido">
+<div class="dados-row"><span class="dados-label">Nome</span><span class="dados-valor" id="dp-nome">&mdash;</span></div>
+<div class="dados-row"><span class="dados-label">CNPJ</span><span class="dados-valor" id="dp-cnpj">&mdash;</span></div>
+<div class="dados-row"><span class="dados-label">SituaÃ§Ã£o</span><span class="dados-valor" style="color:#15803d;">ATIVA</span></div>
+<div class="dados-row"><span class="dados-label">E-mail</span><span class="dados-valor" id="dp-email">&mdash;</span></div>
+<div class="dados-row"><span class="dados-label">Valor</span><span class="dados-valor">R$ 97,00</span></div>
+<div class="dados-row"><span class="dados-label">Total</span><span class="dados-valor big">R$ 97,00</span></div>
+<div class="dados-row"><span class="dados-label">Recebedor</span><span class="dados-valor" id="rec-nome1" style="font-size:12px;color:#64748b;">...</span></div>
+</div>
+<button class="btn-next" id="btn-gerar" onclick="criarPix()">Gerar meu PIX agora</button>
+</div>
+<div class="parabens" id="parabens">
+<h3 id="load-titulo">Gerando seu PIX...</h3>
+<p id="load-sub">Aguarde um instante</p>
+<div class="spin"></div>
+</div>
+<div class="pix-area" id="pix-area">
+<div class="pix-timer">PIX expira em <span id="timer">60:00</span></div>
+<div class="qr-box">
+<p>Escaneie com o app do seu banco</p>
+<img id="qr-img" src="" alt="QR Code PIX">
+</div>
+<div class="aviso-pix">
+<span style="font-weight:700;flex-shrink:0;">i</span>
+<span>Normal aparecer <strong id="rec-nome2">a empresa processadora</strong> no seu app do banco.</span>
+</div>
+<div class="code-label-row">
+<span>PIX Copia e Cola</span>
+<button class="btn-inline" id="btn-inline" onclick="copiar()">Copiar</button>
+</div>
+<div class="code-box" id="pix-code" onclick="copiar()"></div>
+<button class="btn-copiar" id="btn-copy" onclick="copiar()">Copiar cÃ³digo PIX</button>
+<div class="aguardando"><div class="spinner"></div> Aguardando confirmaÃ§Ã£o do pagamento...</div>
+</div>
+<div class="pago" id="pago">
+<div class="pago-icon">&#10003;</div>
+<h2 style="font-size:17px;font-weight:700;color:#16a34a;margin-bottom:8px;">Pagamento confirmado!</h2>
+<p style="font-size:13px;color:#4b5563;line-height:1.6;">Nossa equipe vai falar com vocÃª por e-mail para emitir o seu CCMEI e comeÃ§ar os 30 dias de suporte. Os 2 bÃ´nus (CalendÃ¡rio do MEI e Planilha de Controle) vÃ£o junto.</p>
+</div>
+</div>
+</div>
+<div class="support-section">
+<div class="support-card">
+<p>DÃºvidas ou precisa de ajuda?</p>
+<a href="mailto:contato@suporteccmei.com.br">contato@suporteccmei.com.br</a>
+</div>
+</div>
+<div class="footer-text">Parceiro do Microempreendedor Ã© um serviÃ§o <strong>privado</strong>. Sem vÃ­nculo com a Receita Federal ou Ã³rgÃ£os pÃºblicos.</div>
+<script>
+var PIX_API = 'https://mail.noticiasdobrazil.com/pix-ccmei/criar';
+var PIX_STATUS = 'https://mail.noticiasdobrazil.com/pix-ccmei/status/';
+var poll = null, timInt = null, _fraseInt = null;
+
+var FRASES = [
+  ['Gerando seu PIX...', 'Conectando com o banco'],
+  ['Registrando seu pedido...', 'Estamos quase lÃ¡'],
+  ['Preparando o certificado...', 'SÃ³ mais um instante'],
+  ['Confirmando os dados...', 'JÃ¡ vai aparecer o PIX'],
+  ['Finalizando...', 'Obrigado pela paciÃªncia!']
+];
+
+function emvNome(emv) {
+  var i = 0;
+  while (i < emv.length - 4) {
+    var id = emv.substring(i, i+2);
+    var len = parseInt(emv.substring(i+2, i+4), 10);
+    if (isNaN(len) || len < 0) break;
+    var val = emv.substring(i+4, i+4+len);
+    if (id === '59') return val;
+    i += 4 + len;
+  }
+  return '';
+}
+
+function dadosDoLink() {
+  var q = new URLSearchParams(location.search);
+  if (location.hash && location.hash.length > 1) {
+    new URLSearchParams(location.hash.slice(1)).forEach(function(v, k) {
+      if (!q.get(k)) q.set(k, v);
+    });
+  }
+  return q;
+}
+
+function fmtCnpj(r) {
+  var d = (r||'').replace(/\D/g,'');
+  return d.length !== 14 ? (r||'') : d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+}
+
+function iniciarFrases() {
+  var fi = 0;
+  if (_fraseInt) clearInterval(_fraseInt);
+  _fraseInt = setInterval(function() {
+    fi = (fi + 1) % FRASES.length;
+    var t = document.getElementById('load-titulo');
+    var s = document.getElementById('load-sub');
+    if (t) { t.style.opacity = '0'; setTimeout(function(){ t.textContent = FRASES[fi][0]; t.style.opacity = '1'; }, 150); }
+    if (s) { s.style.opacity = '0'; setTimeout(function(){ s.textContent = FRASES[fi][1]; s.style.opacity = '1'; }, 150); }
+  }, 1800);
+}
+
+function pararFrases() {
+  if (_fraseInt) { clearInterval(_fraseInt); _fraseInt = null; }
+}
+
+(function init() {
+  var p = dadosDoLink();
+  var nome = p.get('nome') || '';
+  var cnpj = p.get('cnpj') || '';
+  var email = p.get('email') || '';
+  if (nome) document.getElementById('dp-nome').textContent = nome.toUpperCase();
+  if (cnpj) document.getElementById('dp-cnpj').textContent = fmtCnpj(cnpj);
+  if (email) document.getElementById('dp-email').textContent = email;
+
+  fetch('https://mail.noticiasdobrazil.com/pix-ccmei/saude', {cache:'no-store'})
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d && d.titular && typeof d.titular === 'string') {
+        document.getElementById('rec-nome1').textContent = d.titular;
+        document.getElementById('rec-nome2').textContent = d.titular;
+      }
+    })
+    .catch(function() {});
+
+})();
+
+async function criarPix() {
+  var btn = document.getElementById('btn-gerar');
+  btn.disabled = true;
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('parabens').style.display = 'block';
+  document.body.classList.add('pix-mode');
+  iniciarFrases();
+
+  var p = dadosDoLink();
+  var nome = p.get('nome') || 'Cliente';
+  var cnpj = (p.get('cnpj') || '').replace(/\D/g,'');
+  var email = p.get('email') || 'cliente@exemplo.com';
+  var celular = (p.get('celular') || '11999999999').replace(/\D/g,'');
+
+  try {
+    var data = await fetch(PIX_API, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({nome: nome, email: email, cnpj: cnpj, celular: celular})
+    }).then(function(r) {
+      return r.json().then(function(j) {
+        if (!r.ok) throw new Error(j.erro || j.error || 'Erro ao gerar PIX');
+        return j;
+      });
+    });
+    if (!data.id) throw new Error(data.erro || data.error || 'Erro ao gerar PIX');
+
+    pararFrases();
+    var nomePix = data.recebedor || emvNome(data.codigo || '');
+    if (nomePix) {
+      document.getElementById('rec-nome1').textContent = nomePix;
+      document.getElementById('rec-nome2').textContent = nomePix;
+    }
+
+    document.getElementById('parabens').style.display = 'none';
+    document.getElementById('pix-area').style.display = 'block';
+    document.getElementById('qr-img').src = 'data:image/png;base64,' + data.qr;
+    document.getElementById('pix-code').textContent = data.codigo;
+
+    iniciarTimer(data.segundos || 3600);
+
+    var pid = data.id;
+    poll = setInterval(async function() {
+      try {
+        var r2 = await fetch(PIX_STATUS + encodeURIComponent(pid));
+        var t = await r2.json();
+        if (['PAID','SETTLED','COMPLETED'].indexOf(t.status) >= 0) {
+          clearInterval(poll); clearInterval(timInt);
+          document.getElementById('pix-area').style.display = 'none';
+          document.getElementById('pago').style.display = 'block';
+        }
+      } catch(e) {}
+    }, 4000);
+
+  } catch(err) {
+    pararFrases();
+    document.getElementById('parabens').style.display = 'none';
+    document.getElementById('form-area').style.display = 'block';
+    document.body.classList.remove('pix-mode');
+    btn.disabled = false;
+    alert('Erro ao gerar PIX: ' + err.message);
+  }
+}
+
+function iniciarTimer(s) {
+  clearInterval(timInt);
+  var r = s;
+  var el = document.getElementById('timer');
+  function tick() {
+    var m = Math.floor(r/60).toString().padStart(2,'0');
+    var sg = (r%60).toString().padStart(2,'0');
+    if (el) el.textContent = m + ':' + sg;
+    if (r <= 0) { clearInterval(timInt); if (el) el.textContent = 'Expirado'; }
+    r--;
+  }
+  tick();
+  timInt = setInterval(tick, 1000);
+}
+
+function copiar() {
+  var code = document.getElementById('pix-code').textContent;
+  var btn = document.getElementById('btn-copy');
+  var inline = document.getElementById('btn-inline');
+  if (inline) { inline.textContent = 'Copiado'; inline.style.color='#16a34a'; setTimeout(function(){ inline.textContent='Copiar'; inline.style.color=''; }, 3000); }
+  if (btn) { btn.classList.add('ok'); btn.textContent = 'Copiado!'; setTimeout(function(){ btn.classList.remove('ok'); btn.textContent='Copiar cÃ³digo PIX'; }, 3000); }
+  navigator.clipboard.writeText(code).catch(function() {
+    var el = document.createElement('textarea');
+    el.value = code; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
+  });
+}
+</script>
+</body>
+</html>
